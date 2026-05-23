@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>El Kimber 🔥 - Échate Pieza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#050510;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;overflow:hidden}
+:root{
+  --cr:#E8192C;--cb:#002A8F;--np:#FF2D7A;--nc:#00E5FF;--ny:#FFE500;
+  --bg:#0A0A1A;--card:#12122A;--surf:#1A1A35;--tm:#F5F5F0;--mu:#8888BB;
+}
+
+/* DEVICE FRAME */
+.device{
+  width:390px;height:100vh;max-height:850px;
+  background:var(--bg);
+  border-radius:48px;
+  border:3px solid #222244;
+  box-shadow:0 0 80px rgba(255,45,122,.15),0 0 160px rgba(0,42,143,.1),inset 0 0 0 1px #33336688;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+@media(max-width:420px){
+  html,body{align-items:flex-start}
+  .device{width:100vw;height:100vh;max-height:100vh;border-radius:0;border:none}
+}
+
+.screen{display:none;width:100%;height:100%;flex-direction:column;overflow:hidden}
+.screen.active{display:flex}
+
+/* ===== SPLASH ===== */
+.splash{
+  background:linear-gradient(165deg,#060612 0%,#001068 45%,#060612 100%);
+  align-items:center;justify-content:center;
+  padding:40px 28px 32px;position:relative;overflow:hidden;
+}
+.splash-stars{position:absolute;inset:0;pointer-events:none}
+.splash-stars span{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,2s) infinite alternate}
+@keyframes twinkle{0%{opacity:.1;transform:scale(.8)}100%{opacity:.8;transform:scale(1.2)}}
+
+.flag-bar{position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--cb) 33.3%,#fff 33.3%,#fff 66.6%,var(--cr) 66.6%);z-index:10}
+
+.logo-wrap{position:relative;z-index:2;text-align:center;animation:fadeDown .7s cubic-bezier(.34,1.56,.64,1)}
+.logo-fire{font-size:64px;display:block;margin-bottom:4px;animation:fireGlow 2.5s infinite}
+@keyframes fireGlow{0%,100%{filter:drop-shadow(0 0 10px #FF2D7A99)}50%{filter:drop-shadow(0 0 28px #FF2D7A) drop-shadow(0 0 48px #FFE50055)}}
+.logo-text{
+  font-family:'Bebas Neue',cursive;font-size:76px;line-height:1;letter-spacing:6px;
+  background:linear-gradient(135deg,#FF2D7A 0%,#FFE500 50%,#00E5FF 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 16px rgba(255,45,122,.3));
+}
+.logo-tag{font-size:20px;font-weight:900;letter-spacing:3px;color:var(--ny);margin-top:6px;margin-bottom:32px;text-shadow:0 0 20px rgba(255,229,0,.5)}
+
+.sel-block{position:relative;z-index:2;width:100%;animation:fadeUp .7s cubic-bezier(.34,1.56,.64,1) .15s both}
+.sel-lbl{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--nc);text-transform:uppercase;margin-bottom:7px;padding-left:4px}
+.sel-wrap{background:rgba(255,255,255,.06);border:1.5px solid rgba(0,229,255,.3);border-radius:16px;padding:0 18px;margin-bottom:16px;position:relative}
+.sel-wrap::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--nc);pointer-events:none;font-size:14px}
+.sel-wrap select{width:100%;background:transparent;border:none;outline:none;color:var(--tm);font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;padding:15px 0;cursor:pointer;appearance:none;-webkit-appearance:none}
+.sel-wrap select option{background:#12122A;color:var(--tm)}
+
+.cta{
+  position:relative;z-index:2;width:100%;
+  background:linear-gradient(135deg,#C8001A,#FF2D7A);
+  border:none;border-radius:20px;
+  color:#fff;font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:4px;
+  padding:20px;cursor:pointer;
+  box-shadow:0 0 32px rgba(255,45,122,.5),0 8px 32px rgba(232,25,44,.3);
+  transition:transform .15s,box-shadow .15s;
+  animation:fadeUp .7s cubic-bezier(.34,1.56,.64,1) .3s both;
+  margin-top:4px;
+}
+.cta:hover{transform:scale(1.03);box-shadow:0 0 48px rgba(255,45,122,.7)}
+.cta:active{transform:scale(.97)}
+
+.splash-foot{position:relative;z-index:2;margin-top:20px;font-size:12px;color:var(--mu);text-align:center;animation:fadeUp .7s ease .45s both}
+
+/* ===== SWIPE SCREEN ===== */
+.swipe-screen{background:var(--bg)}
+.top-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px 12px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.nav-logo{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:3px;background:linear-gradient(135deg,#FF2D7A,#FFE500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-pills{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.nav-pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.pill-y{background:rgba(255,229,0,.1);color:var(--ny);border:1px solid rgba(255,229,0,.2)}
+.pill-c{background:rgba(0,229,255,.1);color:var(--nc);border:1px solid rgba(0,229,255,.2)}
+.nav-icons{display:flex;gap:14px}
+.nicon{font-size:22px;cursor:pointer;transition:transform .15s;user-select:none}
+.nicon:hover{transform:scale(1.2)}
+
+.card-area{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:14px 14px 8px;position:relative;min-height:0;
+}
+
+.pcard{
+  position:absolute;
+  width:calc(100% - 28px);max-width:352px;
+  border-radius:26px;overflow:hidden;
+  box-shadow:0 12px 48px rgba(0,0,0,.7);
+  cursor:grab;user-select:none;
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1),opacity .35s;
+}
+.pcard:active{cursor:grabbing}
+.pcard.swiping{transition:none}
+.pcard.back{transform:scale(.93) translateY(16px);z-index:1}
+.pcard.front{z-index:2}
+
+.card-photo{width:100%;height:260px;background:var(--surf);position:relative;overflow:hidden}
+.card-em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px}
+.card-photo img.card-real-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.card-grad{position:absolute;bottom:0;left:0;right:0;height:170px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.card-info{position:absolute;bottom:0;left:0;right:0;padding:16px}
+.card-na{font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);line-height:1.2}
+.card-pv{font-size:13px;color:var(--nc);font-weight:700;margin-top:3px}
+.card-body{background:var(--card);padding:14px 16px}
+.card-bio{font-size:13px;color:var(--mu);line-height:1.55;margin-bottom:10px}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--tm)}
+
+.stamp{position:absolute;padding:8px 18px;border-radius:12px;border-width:3px;border-style:solid;font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:3px;opacity:0;transition:opacity .12s;z-index:20;pointer-events:none}
+.stamp-like{left:16px;top:36px;border-color:#00FF88;color:#00FF88;transform:rotate(-14deg)}
+.stamp-nope{right:16px;top:36px;border-color:var(--cr);color:var(--cr);transform:rotate(14deg)}
+.stamp-super{left:50%;top:36px;transform:translateX(-50%);border-color:var(--ny);color:var(--ny)}
+
+.actions{
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;padding:10px 20px 12px;flex-shrink:0;
+}
+.abtn{border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transition:transform .15s;font-size:22px;flex-shrink:0}
+.abtn:hover{transform:scale(1.13)}
+.abtn:active{transform:scale(.92)}
+.abtn-lbl{font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-align:center;line-height:1.2;white-space:nowrap}
+.btn-nope{width:58px;height:58px;background:#14142E;border:2px solid var(--cr);color:var(--cr)}
+.btn-nope .abtn-lbl{color:var(--cr);width:70px}
+.btn-like{width:68px;height:68px;background:linear-gradient(135deg,#001A6E,#0052D4);border:2px solid #0099FF}
+.btn-like .abtn-lbl{color:#66BBFF;width:80px}
+.btn-super{width:54px;height:54px;background:linear-gradient(135deg,#9B0018,var(--np));border:2px solid var(--np);color:#fff}
+.btn-super .abtn-lbl{color:var(--np);width:70px}
+
+/* MATCH OVERLAY */
+.match-ov{
+  position:absolute;inset:0;z-index:200;
+  background:rgba(5,5,20,.95);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:36px 28px;border-radius:46px;
+}
+.match-ov.show{display:flex}
+.match-title{font-family:'Bebas Neue',cursive;font-size:56px;letter-spacing:5px;line-height:1;text-align:center;margin-bottom:6px;background:linear-gradient(135deg,var(--np),var(--ny));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:matchPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes matchPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.match-sub{font-size:15px;font-weight:800;color:var(--nc);text-align:center;margin-bottom:28px;letter-spacing:1px}
+.match-avs{display:flex;gap:20px;align-items:center;margin-bottom:28px}
+.m-av{width:96px;height:96px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:52px;border:3px solid var(--np);box-shadow:0 0 24px rgba(255,45,122,.5);overflow:hidden;flex-shrink:0}
+.m-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.match-names{font-size:18px;font-weight:900;color:var(--ny);text-align:center;margin-bottom:24px;line-height:1.4}
+.match-actions{display:flex;flex-direction:column;gap:12px;width:100%}
+.mbtn{width:100%;padding:17px;border-radius:18px;border:none;font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:3px;cursor:pointer;transition:transform .15s}
+.mbtn:active{transform:scale(.97)}
+.mbtn-chat{background:linear-gradient(135deg,var(--cr),var(--np));color:#fff;box-shadow:0 4px 20px rgba(255,45,122,.4)}
+.mbtn-skip{background:rgba(255,255,255,.07);color:var(--mu);border:1px solid rgba(255,255,255,.1)}
+
+/* ===== BOTTOM NAV ===== */
+.bnav{
+  display:flex;align-items:center;padding:10px 20px 20px;
+  background:var(--card);border-top:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.ntab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:transform .15s}
+.ntab:hover{transform:scale(1.08)}
+.ntab-ic{font-size:24px;filter:grayscale(1) opacity(.45);transition:filter .2s}
+.ntab.active .ntab-ic{filter:none}
+.ntab-lb{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mu);transition:color .2s}
+.ntab.active .ntab-lb{color:var(--np)}
+.niw{position:relative;display:inline-block}
+.ndot{width:9px;height:9px;border-radius:50%;background:var(--cr);position:absolute;top:0;right:-5px;border:1.5px solid var(--card)}
+
+/* ===== CHATS LIST ===== */
+.chats-screen{background:var(--bg)}
+.section-hdr{padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.section-title{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:2px;background:linear-gradient(135deg,#FF2D7A,#FFE500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.matches-bar{padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.matches-bar-lbl{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--np);text-transform:uppercase;margin-bottom:10px}
+.mbubbles{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.mbubbles::-webkit-scrollbar{display:none}
+.mbub{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0}
+.mbub-av{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--np);background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;transition:transform .15s;box-shadow:0 0 12px rgba(255,45,122,.3)}
+.mbub-av:hover{transform:scale(1.1)}
+.mbub-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mbub-name{font-size:10px;font-weight:800;color:var(--mu);text-align:center;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.chat-list-wrap{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.chat-item{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.04)}
+.chat-item:hover{background:rgba(255,255,255,.03)}
+.ci-av{width:52px;height:52px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid var(--surf);overflow:hidden;flex-shrink:0}
+.ci-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ci-av.unread{border-color:var(--np)}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:15px;font-weight:900;color:var(--tm)}
+.ci-prev{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ci-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.ci-time{font-size:11px;color:var(--mu)}
+.unread-dot{width:10px;height:10px;border-radius:50%;background:var(--np)}
+
+.empty-chats{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.empty-chats .em-icon{font-size:48px;margin-bottom:14px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.empty-chats p{font-size:15px;font-weight:800;color:var(--mu);line-height:1.6}
+
+/* ===== CONVO ===== */
+.convo-screen{background:var(--bg)}
+.convo-hdr{display:flex;align-items:center;gap:12px;padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.back-btn{font-size:24px;cursor:pointer;color:var(--nc);line-height:1;user-select:none}
+.c-av{width:46px;height:46px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--np);overflow:hidden;flex-shrink:0}
+.c-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.c-name{font-size:16px;font-weight:900;color:var(--tm)}
+.c-status{font-size:12px;color:#00FF88;font-weight:700}
+
+.msgs-wrap{flex:1;padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;min-height:0}
+.msgs-date{text-align:center;font-size:11px;color:var(--mu);padding:6px 0;flex-shrink:0}
+.msg{max-width:78%;border-radius:20px;padding:11px 15px;font-size:14px;line-height:1.55;word-break:break-word;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg-in{background:var(--surf);color:var(--tm);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-out{background:linear-gradient(135deg,#001A70,#0048CC);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-stk{background:transparent;font-size:40px;padding:4px 8px}
+.msg-time{font-size:10px;color:var(--mu);margin-top:3px;padding:0 4px}
+.msg-time.r{text-align:right}
+
+.stk-strip{display:flex;gap:8px;padding:8px 16px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.05);scrollbar-width:none;flex-shrink:0}
+.stk-strip::-webkit-scrollbar{display:none}
+.stk{font-size:28px;cursor:pointer;transition:transform .15s;flex-shrink:0;line-height:1}
+.stk:hover{transform:scale(1.35) rotate(-5deg)}
+
+.in-row{display:flex;align-items:center;gap:10px;padding:10px 16px 20px;border-top:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.in-txt{flex:1;background:var(--surf);border:1.5px solid rgba(255,255,255,.1);border-radius:26px;padding:13px 18px;color:var(--tm);font-family:'Nunito',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.in-txt:focus{border-color:rgba(0,229,255,.4)}
+.snd-btn{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cr),var(--np));border:none;cursor:pointer;font-size:18px;transition:transform .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px rgba(255,45,122,.4)}
+.snd-btn:hover{transform:scale(1.1)}
+.snd-btn:active{transform:scale(.93)}
+
+/* ===== PROFILE ===== */
+.prof-screen{background:var(--bg)}
+.prof-hdr{padding:18px 20px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.prof-title{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:2px;background:linear-gradient(135deg,#FF2D7A,#FFE500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.edit-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:12px;color:var(--tm);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;padding:8px 16px;cursor:pointer;transition:background .15s}
+.edit-btn:hover{background:rgba(255,255,255,.12)}
+
+.prof-scroll{flex:1;overflow-y:auto;padding:16px 20px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;min-height:0}
+
+.prof-av-wrap{text-align:center;margin-bottom:14px}
+.prof-big-av{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;background:var(--surf);border:3px solid var(--np);box-shadow:0 0 28px rgba(255,45,122,.4);display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer;overflow:hidden;position:relative;transition:box-shadow .2s}
+.prof-big-av:hover{box-shadow:0 0 40px rgba(255,45,122,.6)}
+.prof-big-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;inset:0}
+.av-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;opacity:0;transition:opacity .2s}
+.prof-big-av:hover .av-overlay{opacity:1}
+
+.pname{font-size:22px;font-weight:900;color:var(--tm)}
+.pprov{font-size:14px;color:var(--nc);font-weight:700;margin-top:2px}
+
+.stats-row{display:flex;gap:10px;margin-bottom:20px}
+.stat-c{flex:1;background:var(--surf);border-radius:16px;padding:12px 8px;text-align:center;border:1px solid rgba(255,255,255,.05)}
+.stat-n{font-size:24px;font-weight:900}
+.stat-l{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--mu);text-transform:uppercase;margin-top:2px}
+
+.photos-row{display:flex;gap:8px;margin-bottom:18px}
+.pthumb{flex:1;height:82px;border-radius:14px;background:var(--surf);border:1.5px dashed rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;overflow:hidden;position:relative;transition:border-color .2s}
+.pthumb.has-img{border-style:solid;border-color:var(--np)}
+.pthumb:hover{border-color:var(--nc)}
+.pthumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.pthumb-del{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.75);border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;opacity:0;transition:opacity .2s;z-index:10}
+.pthumb:hover .pthumb-del{opacity:1}
+
+.sec-lbl{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--np);text-transform:uppercase;margin-bottom:9px}
+.bio-box{background:var(--surf);border:1.5px solid rgba(255,255,255,.07);border-radius:16px;padding:14px;margin-bottom:18px;color:var(--tm);font-size:14px;line-height:1.65}
+.int-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.itag{background:rgba(0,229,255,.08);border:1.5px solid rgba(0,229,255,.2);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--nc)}
+
+.bio-ta{width:100%;background:var(--surf);border:1.5px solid rgba(0,229,255,.3);border-radius:16px;padding:14px;color:var(--tm);font-family:'Nunito',sans-serif;font-size:14px;resize:none;outline:none;margin-bottom:12px;line-height:1.6}
+.name-in{width:100%;background:var(--surf);border:1.5px solid rgba(0,229,255,.3);border-radius:12px;padding:12px 14px;color:var(--tm);font-family:'Nunito',sans-serif;font-size:14px;outline:none;margin-bottom:16px}
+.save-btn{width:100%;padding:16px;border-radius:18px;border:none;background:linear-gradient(135deg,var(--cr),var(--np));color:#fff;font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:3px;cursor:pointer;box-shadow:0 4px 20px rgba(255,45,122,.4);margin-bottom:8px;transition:transform .15s}
+.save-btn:hover{transform:scale(1.02)}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* SCROLLBAR STYLE */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="device" id="app">
+
+<!-- ===== SPLASH ===== -->
+<div class="screen splash active" id="sc-splash">
+  <div class="flag-bar"></div>
+  <div class="splash-stars" id="stars-container"></div>
+  <div class="logo-wrap">
+    <span class="logo-fire">🔥</span>
+    <div class="logo-text">El Kimber</div>
+    <div class="logo-tag">Échate pieza 🇨🇺</div>
+  </div>
+  <div class="sel-block">
+    <div class="sel-lbl">📍 ¿Dónde tú estás?</div>
+    <div class="sel-wrap">
+      <select id="mi-prov">
+        <option value="">Selecciona tu provincia</option>
+        <option>La Habana</option><option>Santiago de Cuba</option><option>Holguín</option>
+        <option>Camagüey</option><option>Villa Clara</option><option>Granma</option>
+        <option>Matanzas</option><option>Cienfuegos</option><option>Pinar del Río</option>
+        <option>Las Tunas</option><option>Ciego de Ávila</option><option>Sancti Spíritus</option>
+        <option>Guantánamo</option><option>Artemisa</option><option>Mayabeque</option>
+        <option>Isla de la Juventud</option>
+      </select>
+    </div>
+    <div class="sel-lbl">💘 ¿Dónde quieres encontrar pieza?</div>
+    <div class="sel-wrap">
+      <select id="prov-bus">
+        <option value="">Toda Cuba (¡Máquina!)</option>
+        <option>La Habana</option><option>Santiago de Cuba</option><option>Holguín</option>
+        <option>Camagüey</option><option>Villa Clara</option><option>Granma</option>
+        <option>Matanzas</option><option>Cienfuegos</option><option>Pinar del Río</option>
+        <option>Las Tunas</option><option>Ciego de Ávila</option><option>Sancti Spíritus</option>
+        <option>Guantánamo</option><option>Artemisa</option><option>Mayabeque</option>
+      </select>
+    </div>
+  </div>
+  <button class="cta" onclick="startApp()">Dale pa' dentro 🔥</button>
+  <div class="splash-foot">🇨🇺 Hecho con 🔥 para Cuba · El Kimber v1.0</div>
+</div>
+
+<!-- ===== SWIPE ===== -->
+<div class="screen swipe-screen" id="sc-swipe">
+  <div class="top-nav">
+    <div class="nav-logo">El Kimber</div>
+    <div class="nav-pills">
+      <span class="nav-pill pill-y" id="pill-me">La Habana</span>
+      <span style="color:var(--mu);font-size:14px">→</span>
+      <span class="nav-pill pill-c" id="pill-them">Toda Cuba</span>
+    </div>
+    <div class="nav-icons">
+      <span class="nicon" onclick="goTo('sc-chats')" title="Chats">💬</span>
+      <span class="nicon" onclick="goTo('sc-profile')" title="Perfil">👤</span>
+    </div>
+  </div>
+
+  <div class="card-area" id="card-area">
+    <div class="pcard back" id="card-back">
+      <div class="card-photo">
+        <div class="card-em" id="back-em">👸</div>
+        <div class="card-grad"></div>
+        <div class="card-info">
+          <div class="card-na" id="back-name">Daniela, 22</div>
+          <div class="card-pv">📍 Santiago de Cuba</div>
+        </div>
+      </div>
+    </div>
+    <div class="pcard front" id="card-front">
+      <div class="stamp stamp-like" id="s-like">Me gusta fula 😏</div>
+      <div class="stamp stamp-nope" id="s-nope">Tanque ❌</div>
+      <div class="stamp stamp-super" id="s-super">¡Fulísima! 💘</div>
+      <div class="card-photo" id="front-photo">
+        <div class="card-em" id="front-em">😍</div>
+        <div class="card-grad"></div>
+        <div class="card-info">
+          <div class="card-na" id="front-name">Yanelis, 24</div>
+          <div class="card-pv" id="front-pv">📍 La Habana</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-bio" id="front-bio">Habanera 100% rocket. Me gusta el dominó, la pizza de la esquina y los perros 🐶✨</div>
+        <div class="card-tags" id="front-tags">
+          <span class="tag">🎮 Gamer</span><span class="tag">🍕 Comida</span><span class="tag">🐶 Animales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <button class="abtn btn-nope" onclick="swipeCard('nope')">❌</button>
+      <span style="font-size:8px;font-weight:800;letter-spacing:1px;color:var(--cr);text-transform:uppercase;text-align:center;width:72px;line-height:1.3">No me gustas tanque</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <button class="abtn btn-like" onclick="swipeCard('like')">😏</button>
+      <span style="font-size:8px;font-weight:800;letter-spacing:1px;color:#66BBFF;text-transform:uppercase;text-align:center;width:80px;line-height:1.3">Me gusta fula</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <button class="abtn btn-super" onclick="swipeCard('super')">💘</button>
+      <span style="font-size:8px;font-weight:800;letter-spacing:1px;color:var(--np);text-transform:uppercase;text-align:center;width:72px;line-height:1.3">Me partes fulísima</span>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <div class="ntab active" id="tab-disc">
+      <div class="niw"><span class="ntab-ic">🔥</span></div>
+      <div class="ntab-lb">Descubrir</div>
+    </div>
+    <div class="ntab" onclick="goTo('sc-chats')">
+      <div class="niw"><span class="ntab-ic">💬</span><span class="ndot" id="chat-dot" style="display:none"></span></div>
+      <div class="ntab-lb">Chats</div>
+    </div>
+    <div class="ntab" onclick="goTo('sc-profile')">
+      <div class="niw"><span class="ntab-ic">👤</span></div>
+      <div class="ntab-lb">Mi Perfil</div>
+    </div>
+  </div>
+
+  <!-- MATCH OVERLAY -->
+  <div class="match-ov" id="match-ov">
+    <div class="match-title">¡MATCH<br>CUBANO! 🇨🇺</div>
+    <div class="match-sub" id="m-sub">¡Asere, le gustaste!</div>
+    <div class="match-avs">
+      <div class="m-av" id="m-av-me"><span id="m-av-me-i">🤵</span></div>
+      <span style="font-size:40px">💘</span>
+      <div class="m-av" id="m-av-them"><span id="m-av-them-i">😍</span></div>
+    </div>
+    <div class="match-names" id="m-names">Tú y Yanelis<br>¡Tienen un match!</div>
+    <div class="match-actions">
+      <button class="mbtn mbtn-chat" onclick="goToChat()">🔥 Mándale un mensaje</button>
+      <button class="mbtn mbtn-skip" onclick="closeMatch()">Sigue buscando...</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHATS LIST ===== -->
+<div class="screen chats-screen" id="sc-chats">
+  <div class="section-hdr">
+    <div class="section-title">El Kimber</div>
+    <span style="font-size:13px;font-weight:800;color:var(--nc)">Tus Matcheos 💘</span>
+  </div>
+  <div class="matches-bar">
+    <div class="matches-bar-lbl">Nuevos Matcheos 🔥</div>
+    <div class="mbubbles" id="mbubbles"></div>
+  </div>
+  <div id="chat-list-wrap" style="flex:1;overflow-y:auto">
+    <div id="chat-list"></div>
+    <div class="empty-chats" id="empty-chats" style="display:none">
+      <div class="em-icon">💘</div>
+      <p>Aún no tienes matcheos<br>¡Dale swipe, máquina!</p>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ntab" onclick="goTo('sc-swipe')"><div class="niw"><span class="ntab-ic">🔥</span></div><div class="ntab-lb">Descubrir</div></div>
+    <div class="ntab active"><div class="niw"><span class="ntab-ic">💬</span></div><div class="ntab-lb">Chats</div></div>
+    <div class="ntab" onclick="goTo('sc-profile')"><div class="niw"><span class="ntab-ic">👤</span></div><div class="ntab-lb">Mi Perfil</div></div>
+  </div>
+</div>
+
+<!-- ===== CONVO ===== -->
+<div class="screen convo-screen" id="sc-convo">
+  <div class="convo-hdr">
+    <span class="back-btn" onclick="goTo('sc-chats')">←</span>
+    <div class="c-av" id="convo-av"><span id="convo-av-i">😍</span></div>
+    <div style="flex:1">
+      <div class="c-name" id="convo-name">Yanelis</div>
+      <div class="c-status">● En línea ahora</div>
+    </div>
+    <span style="font-size:22px;cursor:pointer">📞</span>
+  </div>
+  <div class="msgs-wrap" id="msgs-wrap"></div>
+  <div class="stk-strip">
+    <span class="stk" onclick="sendStk('🔥')">🔥</span>
+    <span class="stk" onclick="sendStk('💘')">💘</span>
+    <span class="stk" onclick="sendStk('🇨🇺')">🇨🇺</span>
+    <span class="stk" onclick="sendStk('🌴')">🌴</span>
+    <span class="stk" onclick="sendStk('💃')">💃</span>
+    <span class="stk" onclick="sendStk('🕺')">🕺</span>
+    <span class="stk" onclick="sendStk('😎')">😎</span>
+    <span class="stk" onclick="sendStk('👊')">👊</span>
+    <span class="stk" onclick="sendStk('😏')">😏</span>
+    <span class="stk" onclick="sendStk('🌺')">🌺</span>
+    <span class="stk" onclick="sendStk('🍹')">🍹</span>
+    <span class="stk" onclick="sendStk('🎵')">🎵</span>
+    <span class="stk" onclick="sendStk('🥃')">🥃</span>
+    <span class="stk" onclick="sendStk('🎉')">🎉</span>
+  </div>
+  <div class="in-row">
+    <input class="in-txt" id="msg-in" placeholder="Escríbele algo, ño...">
+    <button class="snd-btn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- ===== PROFILE ===== -->
+<div class="screen prof-screen" id="sc-profile">
+  <div class="prof-hdr">
+    <span class="back-btn" onclick="goTo('sc-swipe')">←</span>
+    <div class="prof-title">Mi Perfil</div>
+    <button class="edit-btn" id="edit-btn" onclick="toggleEdit()">✏️ Editar</button>
+  </div>
+  <div class="prof-scroll">
+    <div class="prof-av-wrap">
+      <div class="prof-big-av" id="prof-big-av" onclick="triggerMain()">
+        <span id="prof-av-i" style="position:relative;z-index:1">🤵</span>
+        <div class="av-overlay">📷 Cambiar</div>
+      </div>
+      <input type="file" id="main-inp" accept="image/*" style="display:none" onchange="handleMain(event)">
+      <div class="pname" id="prof-pname">Yuniel, 26</div>
+      <div class="pprov">📍 La Habana</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-c"><div class="stat-n" style="color:var(--np)" id="s-likes">24</div><div class="stat-l">Me gustó</div></div>
+      <div class="stat-c"><div class="stat-n" style="color:var(--nc)" id="s-matches">8</div><div class="stat-l">Matches</div></div>
+      <div class="stat-c"><div class="stat-n" style="color:var(--ny)" id="s-super">3</div><div class="stat-l">Fulísima</div></div>
+    </div>
+
+    <div class="sec-lbl">📸 Mis Fotos</div>
+    <div class="photos-row" id="photos-row">
+      <div class="pthumb has-img" id="pt0" onclick="triggerPhoto(0)">
+        <span id="pt0-i">🤵</span>
+        <input type="file" accept="image/*" id="pinp0" style="display:none" onchange="handlePhoto(event,0)">
+        <div class="pthumb-del" onclick="delPhoto(event,0)">✕</div>
+      </div>
+      <div class="pthumb" id="pt1" onclick="triggerPhoto(1)">
+        <span id="pt1-i">➕</span>
+        <input type="file" accept="image/*" id="pinp1" style="display:none" onchange="handlePhoto(event,1)">
+      </div>
+      <div class="pthumb" id="pt2" onclick="triggerPhoto(2)">
+        <span id="pt2-i">➕</span>
+        <input type="file" accept="image/*" id="pinp2" style="display:none" onchange="handlePhoto(event,2)">
+      </div>
+      <div class="pthumb" id="pt3" onclick="triggerPhoto(3)">
+        <span id="pt3-i">➕</span>
+        <input type="file" accept="image/*" id="pinp3" style="display:none" onchange="handlePhoto(event,3)">
+      </div>
+    </div>
+
+    <div id="view-mode">
+      <div class="sec-lbl">📝 Mi Bio</div>
+      <div class="bio-box" id="bio-display">Soy un tipo sencillo, me gusta el dominó y la conga. Busco una chica fula pa' salir a tumbar. ¡Sin rollos! 🔥🇨🇺</div>
+      <div class="sec-lbl">💥 Mis Gustos</div>
+      <div class="int-grid">
+        <span class="itag">🎵 Reguetón</span><span class="itag">🏖️ Playa</span>
+        <span class="itag">⚽ Fútbol</span><span class="itag">🎲 Dominó</span>
+        <span class="itag">🌮 Comida</span><span class="itag">🎮 Gaming</span>
+      </div>
+      <div class="sec-lbl" style="margin-top:4px">🎯 Busco</div>
+      <div class="bio-box" style="color:var(--mu)">Provincias: Toda Cuba<br>Edad: 19–30 años<br>Sin rollos, sin dramas 🌴</div>
+    </div>
+
+    <div id="edit-mode" style="display:none">
+      <div class="sec-lbl">📝 Edita tu Bio</div>
+      <textarea class="bio-ta" id="bio-ta" rows="4">Soy un tipo sencillo, me gusta el dominó y la conga. Busco una chica fula pa' salir a tumbar. ¡Sin rollos! 🔥🇨🇺</textarea>
+      <div class="sec-lbl">👤 Nombre y Edad</div>
+      <input class="name-in" id="name-in" value="Yuniel, 26" placeholder="Nombre, Edad">
+      <button class="save-btn" onclick="saveProfile()">💾 Guardar Cambios</button>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <div class="ntab" onclick="goTo('sc-swipe')"><div class="niw"><span class="ntab-ic">🔥</span></div><div class="ntab-lb">Descubrir</div></div>
+    <div class="ntab" onclick="goTo('sc-chats')">
+      <div class="niw"><span class="ntab-ic">💬</span><span class="ndot" id="chat-dot2" style="display:none"></span></div>
+      <div class="ntab-lb">Chats</div>
+    </div>
+    <div class="ntab active"><div class="niw"><span class="ntab-ic">👤</span></div><div class="ntab-lb">Mi Perfil</div></div>
+  </div>
+</div>
+
+</div><!-- end .device -->
+
+<script>
+// ===== DATA =====
+const profiles = [
+  {em:'😍',name:'Yanelis',age:24,prov:'La Habana',bio:'Habanera 100% rocket. Me gusta el dominó, la pizza de la esquina y los perros 🐶✨',tags:['🎮 Gamer','🍕 Comida','🐶 Animales'],replies:['¡Ñoooo, qué bacán! 😂','¡Tú sí estás fula! 🔥','¿Y cuándo salimos, asere? 👀','¡Me partes! 😍','Dale pa\' dentro 🇨🇺','Jajajaja, tú sí tienes gracia 😂','Oye pero habla más 👂']},
+  {em:'👸',name:'Daniela',age:22,prov:'Santiago de Cuba',bio:'Me encanta la salsa y el reguetón. Soy chispeante y llena de vida 🌺',tags:['💃 Bailadora','🎵 Música','🌴 Playa'],replies:['Oye, me caíste bien 😏','¡Qué bolá contigo! 🙌','Ajá, cuéntame más 👂','¡Tú sí estás buenísimo! 🔥','De acuerdo asere 🇨🇺','¡Fuego! 🔥','Jajaja tremendo 😂']},
+  {em:'🌺',name:'Lisandra',age:26,prov:'Holguín',bio:'Profe de inglés de día, reggaetonera de noche 😂🔥 Si te gustan los debates, aquí estoy',tags:['📚 Libros','🗣️ Charlar','☕ Café'],replies:['Interesante, sigue... 🤔','Jajaja eso mismo pienso yo 😄','¡Me gustas tú! 😏','¿Y qué haces este finde? 🌴','¡Bacán, bacán! 🇨🇺']},
+  {em:'💃',name:'Osmani',age:25,prov:'Camagüey',bio:'Mecánico de día, salsero de noche. Me gusta la gente auténtica y sin rollos 🥃',tags:['🎺 Salsa','🔧 Mecánica','🌴 Naturaleza'],replies:['¡Asere qué bolá! 🤝','Tú sí estás por las nubes 😍','¡Dale dale! 🔥','Cuéntame más de ti 👀','¡Eso mismo yo digo! 🇨🇺']},
+  {em:'🕺',name:'Reinier',age:27,prov:'Villa Clara',bio:'Ingeniero y DJ. Busco alguien con mente fula que baile mejor que yo 🎧',tags:['🎧 DJ','💻 Tech','🚴 Bici'],replies:['¡Qué fula! 😎','Me gustas asere 💘','Jajaja, tremenda esa 😂','¿A qué provincia eres? 🗺️','¡Eso sí que está pa\'l mamey! 🔥']},
+  {em:'🌊',name:'Yolanda',age:23,prov:'Matanzas',bio:'Matancera de corazón, bailadora de salsa, amante del mar 🌊 Busco alguien genuino',tags:['🌊 Mar','💃 Salsa','🎨 Arte'],replies:['¡Eso me gusta! 💘','Oye, tú sí eres especial 😍','¡Qué chévere! 🇨🇺','Jaja, me reí mucho 😂','Sigue, sigue... 👂']},
+  {em:'☕',name:'Alejandro',age:28,prov:'Cienfuegos',bio:'Cienfueguero 100. Me encanta el café, el ajedrez y las noches de dominó con los amigos 🎲',tags:['♟️ Ajedrez','🎲 Dominó','☕ Café'],replies:['¡Asere! 😄','Tú sí sabes hablar 🔥','¡Me caíste bien! 💘','Dale, cuando quieras 🇨🇺','¡Eso mismo! 👊']},
+];
+
+let curIdx = 0;
+const matches = [];
+const chatHistory = {};
+let currentChat = null;
+let myAvatarData = null;
+let hasNewMatches = false;
+
+// ===== STARS =====
+(function(){
+  const c = document.getElementById('stars-container');
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');
+    const sz=Math.random()*2+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+    c.appendChild(s);
+  }
+})();
+
+// ===== NAVIGATION =====
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='sc-chats') renderChats();
+}
+
+function startApp(){
+  const me = document.getElementById('mi-prov').value || 'La Habana';
+  const them = document.getElementById('prov-bus').value || 'Toda Cuba';
+  document.getElementById('pill-me').textContent = me;
+  document.getElementById('pill-them').textContent = them || 'Toda Cuba';
+  goTo('sc-swipe');
+}
+
+// ===== CARD LOGIC =====
+function loadCard(which, idx){
+  const p = profiles[idx % profiles.length];
+  if(which==='front'){
+    document.getElementById('front-em').textContent = p.em;
+    document.getElementById('front-name').textContent = p.name + ', ' + p.age;
+    document.getElementById('front-pv').textContent = '📍 ' + p.prov;
+    document.getElementById('front-bio').textContent = p.bio;
+    document.getElementById('front-tags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  } else {
+    const n = profiles[(idx+1) % profiles.length];
+    document.getElementById('back-em').textContent = n.em;
+    document.getElementById('back-name').textContent = n.name + ', ' + n.age;
+  }
+}
+loadCard('front', 0); loadCard('back', 0);
+
+let sx=0, cx=0, drag=false;
+const fc = document.getElementById('card-front');
+
+function startDrag(x){ sx=x; drag=true; fc.classList.add('swiping'); }
+function moveDrag(x){
+  if(!drag) return;
+  cx = x - sx;
+  fc.style.transform = `translateX(${cx}px) rotate(${cx*0.07}deg)`;
+  const sl=document.getElementById('s-like'), sn=document.getElementById('s-nope');
+  if(cx>50){ sl.style.opacity=Math.min(1,(cx-50)/70); sn.style.opacity=0; }
+  else if(cx<-50){ sn.style.opacity=Math.min(1,(-cx-50)/70); sl.style.opacity=0; }
+  else { sl.style.opacity=0; sn.style.opacity=0; }
+}
+function endDrag(){
+  if(!drag) return; drag=false; fc.classList.remove('swiping');
+  if(cx>90) swipeCard('like');
+  else if(cx<-90) swipeCard('nope');
+  else { fc.style.transform=''; resetStamps(); }
+  cx=0;
+}
+function resetStamps(){ ['s-like','s-nope','s-super'].forEach(id=>document.getElementById(id).style.opacity=0); }
+
+fc.addEventListener('mousedown',e=>startDrag(e.clientX));
+fc.addEventListener('touchstart',e=>startDrag(e.touches[0].clientX),{passive:true});
+document.addEventListener('mousemove',e=>moveDrag(e.clientX));
+document.addEventListener('touchmove',e=>moveDrag(e.touches[0].clientX),{passive:true});
+document.addEventListener('mouseup',endDrag);
+document.addEventListener('touchend',endDrag);
+
+function swipeCard(dir){
+  const card = document.getElementById('card-front');
+  card.style.transition = 'transform .4s ease, opacity .4s';
+  resetStamps();
+  if(dir==='super'){
+    document.getElementById('s-super').style.opacity=1;
+    card.style.transform='translateY(-600px) rotate(5deg)';
+    setTimeout(()=>{ showMatch(); }, 420);
+  } else if(dir==='like'){
+    card.style.transform='translateX(520px) rotate(22deg)';
+    if(Math.random()>0.45) setTimeout(()=>showMatch(), 420);
+    else setTimeout(()=>nextCard(), 420);
+  } else {
+    card.style.transform='translateX(-520px) rotate(-22deg)';
+    setTimeout(()=>nextCard(), 420);
+  }
+}
+
+function nextCard(){
+  curIdx = (curIdx+1) % profiles.length;
+  const card = document.getElementById('card-front');
+  card.style.transition='none'; card.style.transform=''; card.style.opacity='1';
+  resetStamps();
+  loadCard('front', curIdx); loadCard('back', curIdx);
+}
+
+function showMatch(){
+  const p = profiles[curIdx % profiles.length];
+  if(!matches.find(m=>m.name===p.name)){
+    matches.push(p);
+    if(!chatHistory[p.name]) chatHistory[p.name]=[{from:'them',text:`¡Asere qué bolá! Soy ${p.name} 😄🔥`,time:fmtTime()}];
+    hasNewMatches = true;
+    document.getElementById('chat-dot').style.display='block';
+    document.getElementById('chat-dot2').style.display='block';
+    document.getElementById('s-matches').textContent = matches.length+8;
+  }
+  const meEl = document.getElementById('m-av-me-i');
+  if(myAvatarData){
+    document.getElementById('m-av-me').innerHTML=`<img src="${myAvatarData}" alt="yo">`;
+  } else {
+    document.getElementById('m-av-me').innerHTML=`<span id="m-av-me-i">🤵</span>`;
+  }
+  document.getElementById('m-av-them-i').textContent=p.em;
+  document.getElementById('m-names').innerHTML=`Tú y ${p.name}<br>¡Tienen un match! 💘`;
+  document.getElementById('m-sub').textContent=`¡Máquina! Le gustaste a ${p.name} 🔥`;
+  currentChat = p;
+  document.getElementById('match-ov').classList.add('show');
+}
+
+function closeMatch(){ document.getElementById('match-ov').classList.remove('show'); nextCard(); }
+function goToChat(){ document.getElementById('match-ov').classList.remove('show'); nextCard(); openConvo(currentChat); }
+
+// ===== CHATS LIST =====
+function renderChats(){
+  const mb=document.getElementById('mbubbles');
+  const cl=document.getElementById('chat-list');
+  const ec=document.getElementById('empty-chats');
+  mb.innerHTML=''; cl.innerHTML='';
+  if(matches.length===0){ ec.style.display='flex'; return; }
+  ec.style.display='none';
+  matches.forEach(p=>{
+    const bub=document.createElement('div');
+    bub.className='mbub';
+    bub.onclick=()=>openConvo(p);
+    bub.innerHTML=`<div class="mbub-av">${p.em}</div><div class="mbub-name">${p.name}</div>`;
+    mb.appendChild(bub);
+
+    const hist=chatHistory[p.name]||[];
+    const last=hist.length?hist[hist.length-1]:{text:'¡Nuevo match! 🔥',time:'Ahora'};
+    const item=document.createElement('div');
+    item.className='chat-item';
+    item.onclick=()=>openConvo(p);
+    item.innerHTML=`
+      <div class="ci-av unread">${p.em}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}, ${p.age}</div>
+        <div class="ci-prev">${last.text}</div>
+      </div>
+      <div class="ci-meta">
+        <div class="ci-time">${last.time||'Ahora'}</div>
+        <div class="unread-dot"></div>
+      </div>`;
+    cl.appendChild(item);
+  });
+}
+
+function openConvo(p){
+  currentChat=p;
+  document.getElementById('convo-av-i').textContent=p.em;
+  document.getElementById('convo-name').textContent=p.name;
+  renderMsgs();
+  goTo('sc-convo');
+}
+
+function renderMsgs(){
+  const wrap=document.getElementById('msgs-wrap');
+  wrap.innerHTML='';
+  if(!currentChat) return;
+  if(!chatHistory[currentChat.name]) chatHistory[currentChat.name]=[{from:'them',text:`¡Asere qué bolá! Soy ${currentChat.name} 😄🔥`,time:fmtTime()}];
+  const hist=chatHistory[currentChat.name];
+  const dateDiv=document.createElement('div');
+  dateDiv.className='msgs-date';
+  dateDiv.textContent='🇨🇺 ¡Match cubano! — Hoy';
+  wrap.appendChild(dateDiv);
+  hist.forEach(m=>{
+    const isStk = ['🔥','💘','🇨🇺','🌴','💃','🕺','😎','👊','😏','🌺','🍹','🎵','🥃','🎉'].includes(m.text);
+    const d=document.createElement('div');
+    d.innerHTML=`<div class="msg ${m.from==='me'?'msg-out':'msg-in'}${isStk?' msg-stk':''}">${m.text}</div><div class="msg-time ${m.from==='me'?'r':''}">${m.time}</div>`;
+    wrap.appendChild(d);
+  });
+  wrap.scrollTop=wrap.scrollHeight;
+}
+
+function sendMsg(){
+  const inp=document.getElementById('msg-in');
+  const txt=inp.value.trim(); if(!txt) return;
+  if(!chatHistory[currentChat.name]) chatHistory[currentChat.name]=[];
+  chatHistory[currentChat.name].push({from:'me',text:txt,time:fmtTime()});
+  inp.value='';
+  renderMsgs();
+  const replies=currentChat.replies||['¡Oye, me gustas! 🔥','Jajaja 😄','¡Qué bacán! 🇨🇺'];
+  setTimeout(()=>{
+    chatHistory[currentChat.name].push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],time:fmtTime()});
+    renderMsgs();
+  }, 800+Math.random()*900);
+}
+
+function sendStk(s){
+  if(!currentChat) return;
+  if(!chatHistory[currentChat.name]) chatHistory[currentChat.name]=[];
+  chatHistory[currentChat.name].push({from:'me',text:s,time:fmtTime()});
+  renderMsgs();
+  const replies=currentChat.replies||['🔥','¡Eso mismo! 🇨🇺','Jajaja 😄'];
+  setTimeout(()=>{
+    chatHistory[currentChat.name].push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],time:fmtTime()});
+    renderMsgs();
+  }, 700+Math.random()*700);
+}
+
+document.getElementById('msg-in').addEventListener('keydown',e=>{ if(e.key==='Enter') sendMsg(); });
+
+function fmtTime(){ const n=new Date(); return n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes(); }
+
+// ===== PROFILE & PHOTOS =====
+function triggerMain(){ document.getElementById('main-inp').click(); }
+function handleMain(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    myAvatarData=ev.target.result;
+    const av=document.getElementById('prof-big-av');
+    av.innerHTML=`<img src="${myAvatarData}" alt="foto" style="position:absolute;inset:0"><div class="av-overlay">📷 Cambiar</div>`;
+    updateThumb(0, myAvatarData);
+  };
+  reader.readAsDataURL(file);
+}
+
+function triggerPhoto(i){ document.getElementById('pinp'+i).click(); }
+function handlePhoto(e,i){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const url=ev.target.result;
+    updateThumb(i, url);
+    if(i===0){
+      myAvatarData=url;
+      const av=document.getElementById('prof-big-av');
+      av.innerHTML=`<img src="${url}" alt="foto" style="position:absolute;inset:0"><div class="av-overlay">📷 Cambiar</div>`;
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateThumb(i, url){
+  const t=document.getElementById('pt'+i);
+  t.innerHTML=`<img src="${url}" alt="foto"><input type="file" accept="image/*" id="pinp${i}" style="display:none" onchange="handlePhoto(event,${i})"><div class="pthumb-del" onclick="delPhoto(event,${i})">✕</div>`;
+  t.classList.add('has-img');
+}
+
+function delPhoto(e,i){
+  e.stopPropagation();
+  const t=document.getElementById('pt'+i);
+  t.innerHTML=`<span id="pt${i}-i">➕</span><input type="file" accept="image/*" id="pinp${i}" style="display:none" onchange="handlePhoto(event,${i})">`;
+  t.classList.remove('has-img');
+  if(i===0) myAvatarData=null;
+}
+
+function toggleEdit(){
+  const em=document.getElementById('edit-mode');
+  const vm=document.getElementById('view-mode');
+  const btn=document.getElementById('edit-btn');
+  if(em.style.display==='none'){ em.style.display='block'; vm.style.display='none'; btn.textContent='✕ Cancelar'; }
+  else { em.style.display='none'; vm.style.display='block'; btn.textContent='✏️ Editar'; }
+}
+
+function saveProfile(){
+  const bio=document.getElementById('bio-ta').value;
+  const name=document.getElementById('name-in').value;
+  document.getElementById('bio-display').textContent=bio;
+  document.getElementById('prof-pname').textContent=name;
+  toggleEdit();
+}
+</script>
+</body>
+</html>
